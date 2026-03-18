@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Legal — AVĀNTI Nashik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Eczar:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/Assets/FAVICON.svg" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Crimson Pro", serif;
+        background: #1a1e09;
+        color: #f5efe9;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ── Fixed bg layers ────────────────────────── */
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          170deg,
+          #2b310b 0%,
+          #20210d 35%,
+          #161a08 65%,
+          #0e1509 100%
+        );
+      }
+      #noise {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-image: url("/Assets/NOISE.jpg");
+        background-size: cover;
+        opacity: 1;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+
+      /* ── Navbar ─────────────────────────────────── */
+      .navbar {
+        position: fixed;
+        top: 31px;
+        left: 29px;
+        right: 29px;
+        height: 37px;
+        display: flex;
+        align-items: center;
+        z-index: 1000;
+      }
+      .nav-logo {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 33px;
+        height: 33px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f5efe9;
+        border-radius: 50%;
+        text-decoration: none;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .nav-logo:hover {
+        background: rgba(245, 239, 233, 0.15);
+        transform: translateY(-50%) scale(1.08);
+      }
+      .nav-back {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 37px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        border-radius: 57.885px;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        font-family: "Crimson Pro", serif;
+        font-weight: 500;
+        font-size: 12px;
+        color: #f5efe9;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .nav-back:hover {
+        background: rgba(245, 239, 233, 0.2);
+        transform: translateY(calc(-50% - 1px)) scale(1.02);
+      }
+
+      /* ── Page header ─────────────────────────────── */
+      .page-header {
+        position: relative;
+        z-index: 3;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 160px 40px 100px;
+      }
+      .page-eyebrow {
+        font-style: italic;
+        font-size: 16px;
+        font-weight: 400;
+        opacity: 0.55;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .page-title {
+        font-weight: 300;
+        font-size: clamp(38px, 5vw, 64px);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+      .page-title em {
+        font-style: italic;
+        font-weight: 400;
+      }
+      .page-tagline {
+        font-size: 15px;
+        font-weight: 500;
+        opacity: 0.55;
+        line-height: 1.6;
+        margin-bottom: 56px;
+        max-width: 480px;
+      }
+      .page-rule {
+        width: 40px;
+        height: 1px;
+        background: rgba(245, 239, 233, 0.2);
+      }
+
+      /* ── Card stack ──────────────────────────────── */
+      .card-stack {
+        position: relative;
+        z-index: 3;
+      }
+      .card-section {
+        position: sticky;
+        top: 0;
+        height: 80vh;
+        overflow: visible;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: calc((100vh - 560px) / 2);
+      }
+      .card-section:nth-child(1) {
+        z-index: 1;
+      }
+      .card-section:nth-child(2) {
+        z-index: 2;
+      }
+      .card-section:nth-child(3) {
+        z-index: 3;
+      }
+
+      /* ── Glass card ──────────────────────────────── */
+      .policy-card {
+        width: min(680px, calc(100vw - 80px));
+        background: rgba(43, 49, 11, 0.12);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        border-radius: 20px;
+        padding: 52px 48px;
+        transform-origin: top center;
+        filter: blur(var(--b, 0px));
+        transition: none;
+      }
+
+      /* ── Card typography ─────────────────────────── */
+      .policy-tag {
+        font-style: italic;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.45;
+        margin-bottom: 20px;
+      }
+      .policy-heading {
+        font-weight: 400;
+        font-size: clamp(22px, 2.5vw, 30px);
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .policy-heading em {
+        font-style: italic;
+      }
+      .policy-mr {
+        font-family: "Eczar", serif;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.7;
+        opacity: 0.45;
+        margin: 0 0 32px;
+      }
+      .policy-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(245, 239, 233, 0.1);
+        margin: 0 0 32px;
+      }
+
+      .policy-body {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.75;
+        opacity: 0.8;
+      }
+      .policy-body p {
+        margin: 0 0 18px;
+      }
+      .policy-body p:last-child {
+        margin-bottom: 0;
+      }
+      .policy-body ul {
+        margin: 0 0 18px;
+        padding-left: 0;
+        list-style: none;
+      }
+      .policy-body ul li {
+        padding-left: 16px;
+        position: relative;
+        margin-bottom: 9px;
+      }
+      .policy-body ul li::before {
+        content: "-";
+        position: absolute;
+        left: 0;
+        opacity: 0.4;
+        font-size: 13px;
+      }
+
+      .policy-section-label {
+        font-style: italic;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        opacity: 0.5;
+        margin: 24px 0 8px;
+        display: block;
+      }
+
+      .policy-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 24px;
+      }
+      .policy-table th {
+        font-weight: 600;
+        font-style: italic;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        opacity: 0.55;
+        text-align: left;
+        padding: 0 16px 10px 0;
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+      }
+      .policy-table td {
+        font-weight: 500;
+        font-size: 13px;
+        opacity: 0.75;
+        padding: 10px 16px 10px 0;
+        border-bottom: 1px solid rgba(245, 239, 233, 0.06);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .policy-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* ════════════════════════════════════════════
+       SHARED FOOTER
+       ════════════════════════════════════════════ */
+      .site-footer {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 100px 40px 60px;
+        gap: 0;
+      }
+      .footer-reach-title {
+        font-weight: 400;
+        font-style: italic;
+        font-size: clamp(18px, 1.6vw, 23px);
+        margin: 0 0 24px;
+      }
+      .footer-contact-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 40px;
+      }
+      .footer-pill {
+        width: 37px;
+        height: 37px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        color: #f5efe9;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .footer-pill:hover {
+        background: rgba(245, 239, 233, 0.2);
+        transform: translateY(-1px) scale(1.05);
+      }
+      .footer-pill svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .footer-glass {
+        background: rgba(43, 49, 11, 0.12);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        border-radius: 20px;
+      }
+      .footer-address-card {
+        width: 500px;
+        max-width: calc(100vw - 80px);
+        padding: 60px 40px;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .footer-card-title {
+        font-weight: 400;
+        font-size: clamp(20px, 1.8vw, 26px);
+        margin: 0 0 24px;
+      }
+      .footer-card-body {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.6;
+        opacity: 0.85;
+        text-align: center;
+      }
+      .footer-card-body a {
+        display: flex;
+        justify-content: center;
+        color: #f5efe9;
+        opacity: 0.85;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 14px;
+        margin-bottom: 6px;
+        transition: opacity 0.2s ease;
+      }
+      .footer-card-body a:hover {
+        opacity: 1;
+      }
+      .footer-grid {
+        display: flex;
+        width: 500px;
+        max-width: calc(100vw - 80px);
+        gap: 16px;
+        margin-bottom: 60px;
+      }
+      .footer-grid-card {
+        flex: 1;
+        min-width: 0;
+        padding: 60px 20px;
+        text-align: center;
+      }
+      .footer-copyright {
+        font-weight: 500;
+        font-size: 10px;
+        opacity: 0.45;
+        text-align: center;
+        margin-bottom: 0;
+      }
+      .go-top-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-top: 32px;
+        border-radius: 50%;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        color: #f5efe9;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .go-top-btn:hover {
+        background: rgba(245, 239, 233, 0.2);
+        transform: translateY(-2px);
+      }
+      .go-top-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* ── Mobile ──────────────────────────────────── */
+      @media (max-width: 680px) {
+        .page-header {
+          padding: 140px 24px 80px;
+        }
+        .card-section {
+          padding-top: 80px;
+        }
+        .policy-card {
+          width: calc(100vw - 40px);
+          padding: 36px 28px;
+        }
+        .site-footer {
+          padding: 80px 24px 40px;
+        }
+        .footer-grid {
+          flex-direction: column;
+          width: calc(100vw - 48px);
+        }
+        .footer-address-card {
+          width: calc(100vw - 48px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg"></div>
+    <div id="noise"></div>
+
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo" aria-label="AVĀNTI Home">
+        <svg width="15" height="14" viewBox="0 0 15 14" fill="none">
+          <path
+            d="M7.48208 0C9.27634 0 10.7117 1.39828 10.7117 3.12455C10.7117 3.45254 10.6579 3.76326 10.5682 4.03946C10.945 3.90136 11.3397 3.81504 11.7704 3.81504C13.5646 3.81504 15 5.21332 15 6.93959C15 8.66585 13.5467 10.0641 11.7704 10.0641C11.3218 10.0641 10.9091 9.97781 10.5323 9.82245C10.6579 10.1504 10.7297 10.513 10.7297 10.8755C10.7297 12.6017 9.27633 14 7.50001 14C5.7237 14 4.27034 12.6017 4.27034 10.8755C4.27034 10.513 4.34211 10.1504 4.46771 9.82245C4.09092 9.97781 3.66029 10.0641 3.22967 10.0641C1.43541 10.0641 0 8.66585 0 6.93959C0 5.21332 1.45335 3.81504 3.22967 3.81504C3.66029 3.81504 4.05503 3.90136 4.43182 4.03946C4.34211 3.746 4.2883 3.43527 4.2883 3.12455C4.2883 1.39828 5.74163 0 7.51795 0H7.48208Z"
+            fill="currentColor"
+          />
+        </svg>
+      </a>
+      <a href="index.html" class="nav-back">Back to Home</a>
+    </nav>
+
+    <header class="page-header">
+      <p class="page-eyebrow">AVĀNTI Nashik</p>
+      <h1 class="page-title">Legal &amp;<br /><em>Policies.</em></h1>
+      <p class="page-tagline">
+        Everything governing your relationship with AVĀNTI - from the way we
+        ship your saree to how we protect your trust.
+      </p>
+      <div class="page-rule"></div>
+    </header>
+
+    <div class="card-stack">
+      <section class="card-section" id="shipping">
+        <div class="policy-card">
+          <p class="policy-tag">01 - Shipping &amp; Delivery</p>
+          <h2 class="policy-heading">
+            From master looms<br />to your <em>doorstep.</em>
+          </h2>
+          <p class="policy-mr">
+            तुमची साडी सुरक्षितपणे आणि सन्मानाने तुमच्यापर्यंत पोहोचवणे ही आमची
+            जबाबदारी आहे.
+          </p>
+          <div class="policy-divider"></div>
+          <div class="policy-body">
+            <p>
+              We handle every weave with the exact care it demands. From the
+              master looms to your doorstep, our fulfillment process is designed
+              to honor the heritage of the garment.
+            </p>
+            <span class="policy-section-label"
+              >Delivery &amp; Packaging Tiers</span
+            >
+            <table class="policy-table">
+              <thead>
+                <tr>
+                  <th>Collection Tier</th>
+                  <th>Packaging</th>
+                  <th>Estimated Delivery</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Heirloom</td>
+                  <td>
+                    Museum-style box with certificate &amp; artisan card
+                    <em>(Chargeable upgrade)</em>
+                  </td>
+                  <td>3-5 Business Days (Domestic)</td>
+                </tr>
+                <tr>
+                  <td>Signature</td>
+                  <td>
+                    AVĀNTI branded cloth bag <em>(Chargeable upgrade)</em>
+                  </td>
+                  <td>3-5 Business Days (Domestic)</td>
+                </tr>
+                <tr>
+                  <td>Everyday</td>
+                  <td>Premium eco-wrap</td>
+                  <td>4-7 Business Days (Domestic)</td>
+                </tr>
+              </tbody>
+            </table>
+            <span class="policy-section-label">International Shipping</span>
+            <ul>
+              <li>
+                We proudly ship globally so our Maharashtrian heritage can reach
+                the diaspora. All international shipping and handling is
+                chargeable, with rates calculated at checkout.
+              </li>
+            </ul>
+            <span class="policy-section-label">Tracking</span>
+            <ul>
+              <li>
+                All orders are dispatched securely. Tracking details will be
+                provided via WhatsApp and email.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section" id="terms">
+        <div class="policy-card">
+          <p class="policy-tag">02 - Terms of Service &amp; Care</p>
+          <h2 class="policy-heading">
+            A collection shaped<br />by <em>intention.</em>
+          </h2>
+          <p class="policy-mr">
+            हातमागावर विणलेली प्रत्येक साडी ही एक कलाकृती असते. तिची काळजी घेणे
+            महत्त्वाचे आहे.
+          </p>
+          <div class="policy-divider"></div>
+          <div class="policy-body">
+            <p>
+              Each piece at AVĀNTI is handpicked from master looms, and its care
+              requires a deep respect for the craft.
+            </p>
+            <span class="policy-section-label">Saree Care Guidelines</span>
+            <p>
+              Our guidelines are strictly defined to preserve the integrity of
+              your heirloom:
+            </p>
+            <ul>
+              <li>
+                <strong>Provenance:</strong> Authentic weaves, curated with care
+                - Paithanis from Yeola, Banarasis from Varanasi, Kanjivarams
+                from Kanchipuram.
+              </li>
+              <li>
+                <strong>Cleaning:</strong> We recommend professional dry
+                cleaning only to preserve the saree.
+              </li>
+              <li>
+                <strong>Ironing:</strong> Use a cool / low-temperature iron for
+                silk, chiffon, organza, and cotton sarees. High heat may damage
+                the weave.
+              </li>
+              <li>
+                <strong>Natural Aging:</strong> No guarantee for colour and zari
+                - they may change with time and use.
+              </li>
+            </ul>
+            <span class="policy-section-label">Returns &amp; Exchanges</span>
+            <p>
+              Because of the delicate and exclusive nature of our handwoven
+              inventory, we do not offer any returns or exchanges. Every
+              purchase is final. We encourage our patrons to thoroughly review
+              their chosen pieces before completing their acquisition.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-section" id="privacy">
+        <div class="policy-card">
+          <p class="policy-tag">03 - Privacy &amp; Intellectual Property</p>
+          <h2 class="policy-heading">
+            Trust is the<br /><em>foundation</em> of our legacy.
+          </h2>
+          <p class="policy-mr">तुमचा विश्वास हाच आमचा वारसा आहे.</p>
+          <div class="policy-divider"></div>
+          <div class="policy-body">
+            <p>
+              We safeguard your personal information and fiercely protect the
+              artistry of our brand.
+            </p>
+            <span class="policy-section-label"
+              >Data Collection &amp; Usage</span
+            >
+            <ul>
+              <li>
+                We collect essential details solely to facilitate your bespoke
+                appointments, purchases, and shipments.
+              </li>
+              <li>
+                AVĀNTI does not sell, rent, or trade your personal data to
+                third-party entities under any circumstances.
+              </li>
+            </ul>
+            <span class="policy-section-label"
+              >Copyright &amp; Intellectual Property</span
+            >
+            <ul>
+              <li>
+                All visual and written content on this website - including
+                photography, brand motifs (such as the four-petalled Mogra and
+                the Panther), copy, and design elements - is the exclusive
+                private property of AVĀNTI.
+              </li>
+              <li>
+                These assets are strictly subject to copyright. Unauthorized
+                reproduction, distribution, or use of any images or text is
+                legally prohibited.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- /.card-stack -->
+
+    <footer class="site-footer">
+      <h3 class="footer-reach-title">Reach out at</h3>
+      <div class="footer-contact-pills">
+        <a href="tel:+917972577166" class="footer-pill" aria-label="Phone">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://wa.me/917972577166"
+          target="_blank"
+          rel="noopener"
+          class="footer-pill"
+          aria-label="WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+        </a>
+        <a
+          href="mailto:info@avantisarees.in?subject=Enquiry%20-%20AVĀNTI%20Nashik"
+          class="footer-pill"
+          aria-label="Mail"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M22 7l-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/avantisaree?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+          target="_blank"
+          rel="noopener"
+          class="footer-pill"
+          aria-label="Instagram"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-glass footer-address-card">
+        <h4 class="footer-card-title">Store Address</h4>
+        <p class="footer-card-body">
+          Shop No. 1, Aura Sky Tower Behind Kulkarni<br />Garden Sharanpur Road
+          Nashik - 422005
+        </p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-glass footer-grid-card">
+          <h4 class="footer-card-title">Visit</h4>
+          <div class="footer-card-body">
+            <a href="index.html#contact">Events &amp; Gifting</a>
+            <a href="care.html">Saree Care</a>
+            <a
+              href="https://calendar.google.com/calendar/u/0/r/eventedit?text=Appointment+at+AVĀNTI+Nashik&details=We+are+open+Monday-Sunday+(closed+Tuesdays)+from+11+AM+to+8+PM.&location=Shop+No.+1%2C+Aura+Sky+Tower%2C+Sharanpur+Road%2C+Nashik+422005&add=info@avantisarees.in"
+              target="_blank"
+              rel="noopener"
+              >Book Appointment</a
+            >
+            <a href="index.html#contact">Private Seeing</a>
+          </div>
+        </div>
+        <div class="footer-glass footer-grid-card">
+          <h4 class="footer-card-title">Legal</h4>
+          <div class="footer-card-body">
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="legal.html#shipping">Shipping Policy</a>
+            <a href="legal.html#terms">T&amp;C</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-copyright">© 2025 AVĀNTI Nashik. Authored by SAPIEN.</p>
+      <a href="#" class="go-top-btn" aria-label="Back to top" id="goTop">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
+      </a>
+    </footer>
+
+    <script>
+      // ── Stacking + blur animation ──────────────────
+      (function () {
+        const stackEl = document.querySelector(".card-stack");
+        const sections = Array.from(document.querySelectorAll(".card-section"));
+        const cards = sections.map((s) => s.firstElementChild);
+        const N = cards.length;
+        let _top = null;
+
+        window.addEventListener(
+          "resize",
+          () => {
+            _top = null;
+          },
+          { passive: true },
+        );
+
+        const ease = (t) =>
+          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        function update() {
+          const y = window.scrollY;
+          const vh = innerHeight;
+          const SH = vh * 0.8;
+
+          if (_top === null) _top = stackEl ? stackEl.offsetTop : 0;
+          const rel = y - _top;
+
+          const cardH = cards[0] ? cards[0].offsetHeight : 520;
+          const padTop = Math.max(40, (vh - cardH) / 2);
+          const enterOff = vh - padTop;
+          const TRANS = enterOff;
+
+          const EXIT_START = (N - 1) * SH + SH * 0.5;
+          const EXIT_WIN = SH * 0.5;
+
+          cards.forEach((card, i) => {
+            if (!card) return;
+            const t1 = Math.max(
+              0,
+              Math.min((rel - ((i + 1) * SH - enterOff)) / TRANS, 1),
+            );
+            const t2 = Math.max(
+              0,
+              Math.min((rel - ((i + 2) * SH - enterOff)) / TRANS, 1),
+            );
+
+            const scale = 1.0 - t1 * 0.07 - t2 * 0.07;
+            const translateY = -(t1 * 25 + t2 * 25);
+            const blur = t1 * 4 + t2 * 4;
+
+            const tExit = Math.max(
+              0,
+              Math.min((rel - EXIT_START) / EXIT_WIN, 1),
+            );
+            const exitY = ease(tExit) * -220;
+            const opacity = 1 - ease(tExit) * 0.95;
+
+            card.style.transform = `translateY(${(translateY + exitY).toFixed(1)}px) scale(${scale.toFixed(3)})`;
+            card.style.setProperty("--b", `${blur.toFixed(1)}px`);
+            card.style.opacity = opacity.toFixed(2);
+          });
+        }
+
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener(
+          "resize",
+          () => {
+            _top = null;
+            update();
+          },
+          { passive: true },
+        );
+        update();
+      })();
+
+      // ── Hash-based deep link ───────────────────────
+      if (location.hash) {
+        setTimeout(() => {
+          const el = document.getElementById(location.hash.slice(1));
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 300);
+      }
+
+      // ── Go-to-top ──────────────────────────────────
+      document.getElementById("goTop").addEventListener("click", (e) => {
+        e.preventDefault();
+        const start = window.scrollY;
+        if (!start) return;
+        const dur = 800;
+        let t0 = null;
+        const ease = (t) => 1 - Math.pow(1 - t, 4);
+        requestAnimationFrame(function loop(ts) {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / dur, 1);
+          window.scrollTo(0, start * (1 - ease(p)));
+          if (p < 1) requestAnimationFrame(loop);
+        });
+      });
+    </script>
+  </body>
+</html>

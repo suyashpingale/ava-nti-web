@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saree Care - AVĀNTI Nashik</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Eczar:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/Assets/FAVICON.svg" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Crimson Pro", serif;
+        background: #1a1e09;
+        color: #f5efe9;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Fixed noise + gradient bg ──────────────── */
+      #noise {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background-image: url("/Assets/NOISE.jpg");
+        background-size: cover;
+        opacity: 1;
+        mix-blend-mode: overlay;
+        pointer-events: none;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          170deg,
+          #2b310b 0%,
+          #20210d 35%,
+          #161a08 65%,
+          #0e1509 100%
+        );
+      }
+
+      /* ── Navbar ─────────────────────────────────── */
+      .navbar {
+        position: fixed;
+        top: 31px;
+        left: 29px;
+        right: 29px;
+        height: 37px;
+        display: flex;
+        align-items: center;
+        z-index: 1000;
+      }
+      .nav-logo {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 33px;
+        height: 33px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f5efe9;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        border-radius: 50%;
+        text-decoration: none;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .nav-logo:hover {
+        background: rgba(245, 239, 233, 0.15);
+        transform: translateY(-50%) scale(1.08);
+      }
+      .nav-back {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 37px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        border-radius: 57.885px;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        font-family: "Crimson Pro", serif;
+        font-weight: 500;
+        font-size: 12px;
+        color: #f5efe9;
+        text-decoration: none;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .nav-back:hover {
+        background: rgba(245, 239, 233, 0.2);
+        transform: translateY(calc(-50% - 1px)) scale(1.02);
+      }
+
+      /* ── Page header ─────────────────────────────── */
+      .page-header {
+        position: relative;
+        z-index: 2;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 160px 24px 80px;
+      }
+      .care-eyebrow {
+        font-family: "Crimson Pro", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 16px;
+        color: #f5efe9;
+        opacity: 0.55;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .care-title {
+        font-family: "Crimson Pro", serif;
+        font-weight: 300;
+        font-size: clamp(36px, 5vw, 60px);
+        line-height: 1;
+        color: #f5efe9;
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+      }
+      .care-title em {
+        font-style: italic;
+        font-weight: 400;
+      }
+      .care-tagline-en {
+        font-size: 15px;
+        font-weight: 500;
+        color: #f5efe9;
+        opacity: 0.7;
+        line-height: 1.7;
+        margin-bottom: 10px;
+        max-width: 520px;
+      }
+      .care-tagline-mr {
+        font-family: "Eczar", serif;
+        font-size: 12px;
+        font-weight: 400;
+        color: #f5efe9;
+        opacity: 0.45;
+        line-height: 1.7;
+        margin-bottom: 48px;
+      }
+      .care-rule {
+        width: 40px;
+        height: 1px;
+        background: rgba(245, 239, 233, 0.2);
+        margin: 0;
+      }
+
+      /* ── Card stack ──────────────────────────────── */
+      .card-stack {
+        position: relative;
+        z-index: 3;
+      }
+      .card-section {
+        position: sticky;
+        top: 0;
+        height: 80vh;
+        overflow: visible;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: calc((100vh - 560px) / 2);
+      }
+      .card-section:nth-child(1) {
+        z-index: 1;
+      }
+      .card-section:nth-child(2) {
+        z-index: 2;
+      }
+      .card-section:nth-child(3) {
+        z-index: 3;
+      }
+      .card-section:nth-child(4) {
+        z-index: 4;
+      }
+
+      /* ── Glass card ──────────────────────────────── */
+      .care-card {
+        width: 680px;
+        max-width: calc(100vw - 48px);
+        background: rgba(43, 49, 11, 0.12);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        border-radius: 20px;
+        padding: 52px 48px;
+        transform-origin: top center;
+        filter: blur(var(--b, 0px));
+        transition: none;
+      }
+
+      /* ── Universal rules card — slightly different accent ── */
+      .care-card-universal {
+        border-top-color: rgba(255, 255, 255, 0.5);
+        border-left-color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* ── Card typography ─────────────────────────── */
+      .care-card-tag {
+        font-family: "Crimson Pro", serif;
+        font-style: italic;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #f5efe9;
+        opacity: 0.4;
+        margin-bottom: 18px;
+      }
+      .care-card-heading {
+        font-family: "Crimson Pro", serif;
+        font-weight: 400;
+        font-size: clamp(20px, 2.2vw, 28px);
+        line-height: 1.15;
+        color: #f5efe9;
+        margin: 0 0 6px;
+      }
+      .care-card-heading em {
+        font-style: italic;
+      }
+      .care-card-heading-mr {
+        font-family: "Eczar", serif;
+        font-size: 11px;
+        font-weight: 400;
+        color: #f5efe9;
+        opacity: 0.38;
+        line-height: 1.6;
+        margin: 0 0 30px;
+      }
+      .care-card-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(245, 239, 233, 0.1);
+        margin: 0 0 30px;
+      }
+      .care-card-intro {
+        font-family: "Crimson Pro", serif;
+        font-weight: 500;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #f5efe9;
+        opacity: 0.65;
+        font-style: italic;
+        margin-bottom: 28px;
+      }
+
+      /* ── Care rule row ───────────────────────────── */
+      .care-rule-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .care-rule-item {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 0 24px;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(245, 239, 233, 0.07);
+      }
+      .care-rule-item:last-child {
+        border-bottom: none;
+      }
+      .care-rule-label {
+        font-family: "Crimson Pro", serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: 12px;
+        color: #f5efe9;
+        opacity: 0.5;
+        line-height: 1.6;
+        padding-top: 1px;
+      }
+      .care-rule-label span {
+        display: block;
+        font-family: "Eczar", serif;
+        font-style: normal;
+        font-size: 9px;
+        font-weight: 400;
+        opacity: 0.55;
+        margin-top: 3px;
+        letter-spacing: 0.02em;
+      }
+      .care-rule-text {
+        font-family: "Crimson Pro", serif;
+        font-weight: 500;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #f5efe9;
+        opacity: 0.8;
+      }
+      .care-rule-text-mr {
+        display: block;
+        font-family: "Eczar", serif;
+        font-size: 10px;
+        font-weight: 400;
+        opacity: 0.45;
+        line-height: 1.65;
+        margin-top: 6px;
+      }
+
+      /* ── Stack spacer (pushes footer below last card) ── */
+      .stack-spacer {
+        position: relative;
+        z-index: 3;
+        height: 40vh;
+      }
+
+      /* ════════════════════════════════════════════
+       SHARED FOOTER
+       ════════════════════════════════════════════ */
+      .site-footer {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 100px 40px 60px;
+        gap: 0;
+      }
+      .footer-reach-title {
+        font-family: "Crimson Pro", serif;
+        font-weight: 400;
+        font-style: italic;
+        font-size: clamp(18px, 1.6vw, 23px);
+        color: #f5efe9;
+        margin: 0 0 24px;
+      }
+      .footer-contact-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 40px;
+      }
+      .footer-pill {
+        width: 37px;
+        height: 37px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        color: #f5efe9;
+        text-decoration: none;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .footer-pill:hover {
+        background: rgba(245, 239, 233, 0.2);
+        transform: translateY(-1px) scale(1.05);
+      }
+      .footer-pill svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .footer-glass {
+        background: rgba(43, 49, 11, 0.12);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        border-radius: 20px;
+      }
+      .footer-address-card {
+        width: 500px;
+        max-width: calc(100vw - 80px);
+        padding: 60px 40px;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .footer-card-title {
+        font-family: "Crimson Pro", serif;
+        font-weight: 400;
+        font-size: clamp(20px, 1.8vw, 26px);
+        color: #f5efe9;
+        margin: 0 0 24px;
+      }
+      .footer-card-body {
+        font-family: "Crimson Pro", serif;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #f5efe9;
+        opacity: 0.85;
+        text-align: center;
+      }
+      .footer-card-body a {
+        display: flex;
+        justify-content: center;
+        color: #f5efe9;
+        opacity: 0.85;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 14px;
+        margin-bottom: 6px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+      .footer-card-body a:hover {
+        opacity: 1;
+      }
+
+      .footer-grid {
+        display: flex;
+        width: 500px;
+        max-width: calc(100vw - 80px);
+        gap: 16px;
+        margin-bottom: 60px;
+      }
+      .footer-grid-card {
+        flex: 1;
+        min-width: 0;
+        padding: 60px 20px;
+        text-align: center;
+      }
+      .footer-copyright {
+        font-family: "Crimson Pro", serif;
+        font-weight: 500;
+        font-size: 10px;
+        color: #f5efe9;
+        opacity: 0.45;
+        text-align: center;
+        margin-bottom: 0;
+      }
+      .go-top-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-top: 32px;
+        border-radius: 50%;
+        background: rgba(43, 49, 11, 0.1);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.4);
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+        border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+        border-right: 1px solid rgba(245, 239, 233, 0.12);
+        color: #f5efe9;
+        text-decoration: none;
+        transition:
+          background 0.3s ease,
+          transform 0.2s ease;
+      }
+      .go-top-btn:hover {
+        background: rgba(245, 239, 233, 0.2);
+        transform: translateY(-2px);
+      }
+      .go-top-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* ── Mobile ──────────────────────────────────── */
+      @media (max-width: 680px) {
+        .page-header {
+          padding: 140px 20px 60px;
+        }
+        .care-card {
+          padding: 34px 26px;
+        }
+        .care-rule-item {
+          grid-template-columns: 1fr;
+          gap: 4px 0;
+        }
+        .care-rule-label {
+          opacity: 0.45;
+          font-size: 11px;
+        }
+        .card-section {
+          padding-top: calc((100vh - 480px) / 2);
+        }
+        .site-footer {
+          padding: 80px 24px 40px;
+        }
+        .footer-grid {
+          flex-direction: column;
+          width: calc(100vw - 48px);
+        }
+        .footer-address-card {
+          width: calc(100vw - 48px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bg"></div>
+    <div id="noise"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="index.html" class="nav-logo" aria-label="AVĀNTI - Home">
+        <svg
+          width="15"
+          height="14"
+          viewBox="0 0 15 14"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M7.48208 0C9.27634 0 10.7117 1.39828 10.7117 3.12455C10.7117 3.45254 10.6579 3.76326 10.5682 4.03946C10.945 3.90136 11.3397 3.81504 11.7704 3.81504C13.5646 3.81504 15 5.21332 15 6.93959C15 8.66585 13.5467 10.0641 11.7704 10.0641C11.3218 10.0641 10.9091 9.97781 10.5323 9.82245C10.6579 10.1504 10.7297 10.513 10.7297 10.8755C10.7297 12.6017 9.27633 14 7.50001 14C5.7237 14 4.27034 12.6017 4.27034 10.8755C4.27034 10.513 4.34211 10.1504 4.46771 9.82245C4.09092 9.97781 3.66029 10.0641 3.22967 10.0641C1.43541 10.0641 0 8.66585 0 6.93959C0 5.21332 1.45335 3.81504 3.22967 3.81504C3.66029 3.81504 4.05503 3.90136 4.43182 4.03946C4.34211 3.746 4.2883 3.43527 4.2883 3.12455C4.2883 1.39828 5.74163 0 7.51795 0H7.48208Z"
+            fill="currentColor"
+          />
+        </svg>
+      </a>
+      <a href="index.html" class="nav-back">Back to Home</a>
+    </nav>
+
+    <!-- Page header -->
+    <header class="page-header">
+      <p class="care-eyebrow">AVĀNTI Care Guidelines</p>
+      <h1 class="care-title">Preserving<br />Your <em>Heirloom.</em></h1>
+      <p class="care-tagline-en">
+        An AVĀNTI piece is a woven legacy. Authentic weaves - Paithanis from
+        Yeola, Banarasis from Varanasi, and Kanjivarams from Kanchipuram -
+        demand aesthetic discipline and gentle handling to ensure they remain
+        pristine for generations.
+      </p>
+      <p class="care-tagline-mr">
+        साडीची काळजी: एक जपलेला वारसा. तुमची पैठणी आणि इतर हातमाग साड्या
+        पिढ्यानपिढ्या टिकून राहाव्यात, यासाठी त्यांची योग्य काळजी घेणे
+        महत्त्वाचे आहे.
+      </p>
+      <div class="care-rule"></div>
+    </header>
+
+    <!-- Stacking cards -->
+    <div class="card-stack">
+      <!-- Universal Rules -->
+      <section class="card-section">
+        <div class="care-card care-card-universal">
+          <p class="care-card-tag">Universal Rules</p>
+          <h2 class="care-card-heading">
+            The foundations<br />of <em>handloom care.</em>
+          </h2>
+          <p class="care-card-heading-mr">
+            हातमागाच्या साड्यांसाठी काही महत्त्वाचे नियम
+          </p>
+          <div class="care-card-divider"></div>
+          <p class="care-card-intro">
+            Before addressing specific weaves, these foundational rules apply to
+            every curated piece in our gallery.
+          </p>
+
+          <div class="care-rule-list">
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Cleaning
+                <span>स्वच्छता</span>
+              </div>
+              <div class="care-rule-text">
+                We recommend professional dry cleaning only to preserve the
+                saree.
+                <span class="care-rule-text-mr"
+                  >साडीचे सौंदर्य आणि पोत टिकवून ठेवण्यासाठी आम्ही फक्त
+                  'प्रोफेशनल ड्राय क्लिनिंग' करण्याचा सल्ला देतो.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Natural Aging
+                <span>नैसर्गिक बदल</span>
+              </div>
+              <div class="care-rule-text">
+                No guarantee for colour and zari - they may change with time and
+                use. This is a hallmark of authentic, hand-crafted textiles.
+                <span class="care-rule-text-mr"
+                  >साडीचा रंग आणि जरीची कोणतीही गॅरंटी नाही, कारण वेळ आणि
+                  वापरानुसार त्यात नैसर्गिक बदल होऊ शकतात. ही अस्सल हातमागाची
+                  ओळख आहे.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Ironing
+                <span>इस्त्री करणे</span>
+              </div>
+              <div class="care-rule-text">
+                Use a cool / low-temperature iron for silk, chiffon, organza,
+                and cotton sarees. High heat may damage the weave.
+                <span class="care-rule-text-mr"
+                  >रेशीम, शिफॉन, ऑर्गनझा आणि सुती साड्यांसाठी नेहमी कमी
+                  तापमानावर इस्त्री करा. जास्त उष्णतेमुळे साडीच्या धाग्यांचे
+                  नुकसान होऊ शकते.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Heirloom Silks -->
+      <section class="card-section">
+        <div class="care-card">
+          <p class="care-card-tag">01 - Heirloom Silks</p>
+          <h2 class="care-card-heading">
+            Yeola Paithani,<br />Banarasi &amp; <em>Kanjivaram.</em>
+          </h2>
+          <p class="care-card-heading-mr">
+            पारंपरिक रेशमी साड्या (येवला पैठणी, बनारसी, कांजीवरम)
+          </p>
+          <div class="care-card-divider"></div>
+          <p class="care-card-intro">
+            Our heavy silk and brocade sarees are crafted with intricate zari
+            work that requires careful preservation against friction and
+            moisture.
+          </p>
+
+          <div class="care-rule-list">
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Storage
+                <span>जतन करणे</span>
+              </div>
+              <div class="care-rule-text">
+                Always wrap your silk sarees in a pure cotton or unbleached
+                muslin cloth. This allows the natural fibers to breathe and
+                prevents the zari from oxidizing.
+                <span class="care-rule-text-mr"
+                  >तुमची रेशमी साडी नेहमी सुती किंवा मलमलच्या कापडात गुंडाळून
+                  ठेवा. यामुळे साडीला हवा लागते आणि जरी काळी पडत नाही.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Folding
+                <span>घडी बदलणे</span>
+              </div>
+              <div class="care-rule-text">
+                Change the folds of your saree every 3 to 4 months. Leaving a
+                heavy silk saree in the same fold for years can cause permanent
+                creases and break the zari threads.
+                <span class="care-rule-text-mr"
+                  >साडीची घडी दर ३ ते ४ महिन्यांनी बदलणे महत्त्वाचे आहे. एकाच
+                  घडीत साडी अनेक वर्षे ठेवल्यास साडी फाटू शकते आणि जरीचे धागे
+                  तुटू शकतात.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Airing
+                <span>हवा लावणे</span>
+              </div>
+              <div class="care-rule-text">
+                After wearing, air the saree indoors in a shaded, dry room
+                before storing it. Never expose a silk handloom to direct
+                sunlight.
+                <span class="care-rule-text-mr"
+                  >साडी नेसल्यानंतर ती थेट कपाटात न ठेवता, घरातल्या घरात सावलीत
+                  थोडा वेळ हवेला वाळत घाला. साडीला कधीही थेट ऊन लावू नका.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Delicate & Sheer -->
+      <section class="card-section">
+        <div class="care-card">
+          <p class="care-card-tag">02 - Delicate &amp; Sheer Weaves</p>
+          <h2 class="care-card-heading">
+            Chanderi, Chiffon<br />&amp; <em>Organza.</em>
+          </h2>
+          <p class="care-card-heading-mr">
+            नाजूक आणि हलक्या साड्या (चंदेरी, शिफॉन, ऑर्गनझा)
+          </p>
+          <div class="care-card-divider"></div>
+          <p class="care-card-intro">
+            These weaves are celebrated for their light drape and translucent
+            beauty, making them highly susceptible to tension and heat.
+          </p>
+
+          <div class="care-rule-list">
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Ironing
+                <span>इस्त्री करताना</span>
+              </div>
+              <div class="care-rule-text">
+                Strictly use a cool / low-temperature iron on the reverse side.
+                High heat will warp or burn sheer fibers.
+                <span class="care-rule-text-mr"
+                  >या साड्या अत्यंत नाजूक असतात. त्यामुळे नेहमी साडीच्या मागच्या
+                  बाजूने आणि अतिशय कमी तापमानावर इस्त्री करा.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Storage
+                <span>कपाटात ठेवताना</span>
+              </div>
+              <div class="care-rule-text">
+                Store these sarees flat. Do not hang delicate weaves on hangers
+                - the weight of the fabric will cause it to stretch and lose its
+                structural shape over time.
+                <span class="care-rule-text-mr"
+                  >या साड्या हँगरवर अडकवून ठेवू नका, कारण त्यांच्या स्वतःच्या
+                  वजनाने त्यांचा आकार बिघडू शकतो. या साड्या नेहमी सपाट
+                  ठेवाव्यात.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Handling
+                <span>वापरताना</span>
+              </div>
+              <div class="care-rule-text">
+                Avoid using heavy safety pins that can puncture and pull the
+                delicate warp and weft of the fabric.
+                <span class="care-rule-text-mr"
+                  >साडी नेसताना मोठ्या सेफ्टी पिनांचा वापर टाळा, जेणेकरून साडीचे
+                  नाजूक धागे खेचले जाणार नाहीत.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Handwoven Cottons -->
+      <section class="card-section">
+        <div class="care-card">
+          <p class="care-card-tag">03 - Handwoven Cottons</p>
+          <h2 class="care-card-heading">
+            Everyday elegance,<br /><em>lasting craft.</em>
+          </h2>
+          <p class="care-card-heading-mr">हातमागाच्या सुती साड्या</p>
+          <div class="care-card-divider"></div>
+
+          <div class="care-rule-list">
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Ironing
+                <span>इस्त्री करणे</span>
+              </div>
+              <div class="care-rule-text">
+                While cotton is durable, always use a cool / low-temperature
+                iron to maintain the crispness of the handloom threads without
+                scorching them.
+                <span class="care-rule-text-mr"
+                  >सुती साड्यांवर इस्त्री करताना नेहमी कमी तापमानाचा वापर करा,
+                  जेणेकरून धाग्यांना इजा पोहोचणार नाही.</span
+                >
+              </div>
+            </div>
+            <div class="care-rule-item">
+              <div class="care-rule-label">
+                Cleaning
+                <span>स्वच्छता</span>
+              </div>
+              <div class="care-rule-text">
+                We still strictly advise professional dry cleaning to maintain
+                the original dye depth and fabric stiffness.
+                <span class="care-rule-text-mr"
+                  >सुती साड्यांचे मूळ कडकपण आणि रंग टिकवून ठेवण्यासाठी ड्राय
+                  क्लिनिंग करणे उत्तम.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- /.card-stack -->
+
+    <div class="stack-spacer"></div>
+
+    <footer class="site-footer">
+      <h3 class="footer-reach-title">Reach out at</h3>
+      <div class="footer-contact-pills">
+        <a href="tel:+917972577166" class="footer-pill" aria-label="Phone">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://wa.me/917972577166"
+          target="_blank"
+          rel="noopener"
+          class="footer-pill"
+          aria-label="WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+        </a>
+        <a
+          href="mailto:info@avantisarees.in?subject=Enquiry%20-%20AVĀNTI%20Nashik"
+          class="footer-pill"
+          aria-label="Mail"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M22 7l-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7" />
+          </svg>
+        </a>
+        <a
+          href="https://www.instagram.com/avantisaree?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+          target="_blank"
+          rel="noopener"
+          class="footer-pill"
+          aria-label="Instagram"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-glass footer-address-card">
+        <h4 class="footer-card-title">Store Address</h4>
+        <p class="footer-card-body">
+          Shop No. 1, Aura Sky Tower Behind Kulkarni<br />
+          Garden Sharanpur Road Nashik - 422005
+        </p>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-glass footer-grid-card">
+          <h4 class="footer-card-title">Visit</h4>
+          <div class="footer-card-body">
+            <a href="index.html#contact">Events &amp; Gifting</a>
+            <a href="care.html">Saree Care</a>
+            <a
+              href="https://calendar.google.com/calendar/u/0/r/eventedit?text=Appointment+at+AVĀNTI+Nashik&details=We+are+open+Monday–Sunday+(closed+Tuesdays)+from+11+AM+to+8+PM.&location=Shop+No.+1%2C+Aura+Sky+Tower%2C+Sharanpur+Road%2C+Nashik+422005&add=info@avantisarees.in"
+              target="_blank"
+              rel="noopener"
+              >Book Appointment</a
+            >
+            <a href="index.html#contact">Private Seeing</a>
+          </div>
+        </div>
+        <div class="footer-glass footer-grid-card">
+          <h4 class="footer-card-title">Legal</h4>
+          <div class="footer-card-body">
+            <a href="legal.html#privacy">Privacy Policy</a>
+            <a href="legal.html#shipping">Shipping Policy</a>
+            <a href="legal.html#terms">T&amp;C</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer-copyright">© 2025 AVĀNTI Nashik. Authored by SAPIEN.</p>
+      <a href="#" class="go-top-btn" aria-label="Back to top" id="goTop">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
+      </a>
+    </footer>
+
+    <script>
+      // ── Card stack + blur animation ──────────────────────────
+      (function () {
+        const stackEl = document.querySelector(".card-stack");
+        const sections = Array.from(document.querySelectorAll(".card-section"));
+        const cards = sections.map((s) => s.firstElementChild);
+        const N = cards.length;
+        let _top = null;
+        const ease = (t) =>
+          t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        function update() {
+          const y = window.scrollY,
+            vh = innerHeight,
+            SH = vh * 0.8;
+          if (_top === null) _top = stackEl ? stackEl.offsetTop : 0;
+          const rel = y - _top;
+          const cardH = cards[0] ? cards[0].offsetHeight : 520;
+          const padTop = Math.max(40, (vh - cardH) / 2);
+          const enterOff = vh - padTop,
+            TRANS = enterOff;
+          const EXIT_START = (N - 1) * SH + SH * 0.5,
+            EXIT_WIN = SH * 0.5;
+
+          cards.forEach((card, i) => {
+            const t1 = Math.max(
+              0,
+              Math.min((rel - ((i + 1) * SH - enterOff)) / TRANS, 1),
+            );
+            const t2 = Math.max(
+              0,
+              Math.min((rel - ((i + 2) * SH - enterOff)) / TRANS, 1),
+            );
+            const scale = 1.0 - t1 * 0.07 - t2 * 0.07;
+            const translateY = -(t1 * 25 + t2 * 25);
+            const blur = t1 * 4 + t2 * 4;
+            const tExit = Math.max(
+              0,
+              Math.min((rel - EXIT_START) / EXIT_WIN, 1),
+            );
+            const exitY = ease(tExit) * -220;
+            const opacity = 1 - ease(tExit) * 0.95;
+
+            card.style.transform = `translateY(${(translateY + exitY).toFixed(1)}px) scale(${scale.toFixed(3)})`;
+            card.style.setProperty("--b", `${blur.toFixed(1)}px`);
+            card.style.opacity = opacity.toFixed(2);
+          });
+        }
+
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener(
+          "resize",
+          () => {
+            _top = null;
+            update();
+          },
+          { passive: true },
+        );
+        update();
+      })();
+
+      // ── Go-to-top ────────────────────────────────────────────
+      document.getElementById("goTop").addEventListener("click", (e) => {
+        e.preventDefault();
+        const start = window.scrollY;
+        if (!start) return;
+        const dur = 800;
+        let t0 = null;
+        const ease = (t) => 1 - Math.pow(1 - t, 4);
+        requestAnimationFrame(function loop(ts) {
+          if (!t0) t0 = ts;
+          const p = Math.min((ts - t0) / dur, 1);
+          window.scrollTo(0, start * (1 - ease(p)));
+          if (p < 1) requestAnimationFrame(loop);
+        });
+      });
+    </script>
+  </body>
+</html>
