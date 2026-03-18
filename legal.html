@@ -181,12 +181,12 @@
       .card-section {
         position: sticky;
         top: 0;
-        height: 80vh;
+        height: 100vh;
         overflow: visible;
         display: flex;
         align-items: flex-start;
         justify-content: center;
-        padding-top: calc((100vh - 560px) / 2);
+        padding-top: clamp(80px, calc((100vh - 560px) / 2), 220px);
       }
       .card-section:nth-child(1) {
         z-index: 1;
@@ -463,16 +463,29 @@
       }
 
       /* ── Mobile ──────────────────────────────────── */
+      .policy-heading,
+      .page-title {
+        text-wrap: balance;
+      }
+      .policy-body p,
+      .page-tagline {
+        text-wrap: pretty;
+        orphans: 3;
+        widows: 3;
+      }
+
       @media (max-width: 680px) {
         .page-header {
-          padding: 140px 24px 80px;
+          padding: 120px 20px 60px;
         }
         .card-section {
-          padding-top: 80px;
+          /* On mobile, centre in the visible dvh with navbar clearance */
+          padding-top: clamp(80px, calc((100dvh - 480px) / 2), 200px);
+          height: 100dvh;
         }
         .policy-card {
-          width: calc(100vw - 40px);
-          padding: 36px 28px;
+          width: calc(100vw - 32px);
+          padding: 32px 24px;
         }
         .site-footer {
           padding: 80px 24px 40px;
@@ -824,15 +837,15 @@
         function update() {
           const y = window.scrollY;
           const vh = innerHeight;
-          const SH = vh * 0.8;
+          const SH = sections[0] ? sections[0].offsetHeight : vh;
 
           if (_top === null) _top = stackEl ? stackEl.offsetTop : 0;
           const rel = y - _top;
 
           const cardH = cards[0] ? cards[0].offsetHeight : 520;
-          const padTop = Math.max(40, (vh - cardH) / 2);
+          const padTop = Math.max(80, (vh - cardH) / 2);
           const enterOff = vh - padTop;
-          const TRANS = enterOff;
+          const TRANS = SH; // spread the retreat over one full section height
 
           const EXIT_START = (N - 1) * SH + SH * 0.5;
           const EXIT_WIN = SH * 0.5;

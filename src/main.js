@@ -137,51 +137,67 @@ document.addEventListener("DOMContentLoaded", () => {
   const navEl = document.getElementById("navbar");
   const collectionsContentEl = document.querySelector(".collections-content");
 
+  /* Dynamic collection-to-heritage boundary — adapts to actual layout height
+     so col6 always sits in the cream zone regardless of mobile/desktop differences. */
+  let _heritageOffsetTop = null;
+  function getHeritageTop() {
+    if (_heritageOffsetTop === null) {
+      const el =
+        document.querySelector(".heritage-stack") ||
+        document.getElementById("heritage");
+      _heritageOffsetTop = el ? el.offsetTop : innerHeight * 10.3;
+    }
+    return _heritageOffsetTop;
+  }
+  window.addEventListener(
+    "resize",
+    () => {
+      _heritageOffsetTop = null;
+    },
+    { passive: true },
+  );
+
   function gradientForScroll(y) {
     const vh = innerHeight;
+    const hTop = getHeritageTop(); // actual px top of heritage stack
+    const hEnd = hTop + vh * 0.6; // transition completes 0.6vh after
 
-    // Hero + Why slides (0 → 2.8vh):
-    // Gradually darkens from Frame 2 (cream) to Frame 3 (dark).
-    // Spreads over hero + most of why-stack — barely perceptible per scroll.
+    // Hero + Why slides (0 → 2.8vh): cream → dark olive
     if (y < vh * 2.8) {
       return mix(S[0], S[1], y / (vh * 2.8));
     }
 
-    // Why → Collections transition (2.8 → 3.4vh):
-    // Gradient inverts to Frame 6 BEFORE "Curated for you" snaps into view.
-    // Must complete at 3.4vh so the section reveals an already-correct gradient.
+    // Why → Collections transition (2.8 → 3.4vh)
     if (y < vh * 3.4) {
       return mix(S[1], S[2], (y - vh * 2.8) / (vh * 0.6));
     }
 
     // Collections intro (3.4 → 4.4vh): hold Frame 6.
-    // Dark at top, cream at bottom — "Curated for you" text sits in cream area.
     if (y < vh * 4.4) {
       return clone(S[2]);
     }
 
-    // Gradient slide buffer (4.4 → 4.9vh):
-    // Outro animation handles the yShift — gradient stays S[2] here.
+    // Gradient slide buffer (4.4 → 4.9vh)
     if (y < vh * 4.9) {
       return clone(S[2]);
     }
 
-    // Collection items — solid cream (4.9 → 10.3vh)
-    if (y < vh * 10.3) return clone(S[4]);
+    // Collection items — solid cream until heritage stack starts
+    if (y < hTop) return clone(S[4]);
 
-    // Heritage / Craft / Experience / Footer — cream darkens (10.3 → 10.9vh)
-    // Completes exactly at heritage snap point — full S[1] when heritage enters view.
-    if (y < vh * 10.9) {
-      return mix(S[4], S[1], (y - vh * 10.3) / (vh * 0.6));
+    // Heritage / Craft / Experience / Footer — cream darkens over 0.6vh
+    if (y < hEnd) {
+      return mix(S[4], S[1], (y - hTop) / (vh * 0.6));
     }
     return clone(S[1]);
   }
 
   function navModeForScroll(y) {
     const vh = innerHeight;
+    const hTop = getHeritageTop();
     if (y < vh * 0.4) return false; // hero cream — light nav
-    if (y < vh * 4.9) return true; // dark: why slides + collections intro + fade buffer
-    if (y < vh * 10.3) return false; // cream: collection items
+    if (y < vh * 4.9) return true; // dark: why slides + collections intro
+    if (y < hTop) return false; // cream: collection items
     return true; // dark: heritage/craft/experience/footer
   }
 
@@ -226,9 +242,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const y = window.scrollY;
     const vh = innerHeight;
 
-    // Outro zone: buffer + collections (4.4 → 10.9vh).
-    // Ends exactly at heritage snap point so reverse animates AFTER snap, not during.
-    const inOutroZone = y >= vh * 4.4 && y < vh * 10.9;
+    // Outro zone: buffer + all collection items, ends at the heritage stack.
+    // Using getHeritageTop() makes this layout-independent — col6 never goes dark.
+    const inOutroZone = y >= vh * 4.4 && y < getHeritageTop() + vh * 0.3;
     setOutroTarget(inOutroZone ? gCvs.height : 0);
 
     // Don't overwrite gradient while outro RAF is running
@@ -442,7 +458,10 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateStacking() {
     const y = window.scrollY;
     const vh = innerHeight;
-    const SECTION_H = vh * 0.8; // each section is now 80vh
+    // Use actual section offsetHeight — works for both desktop (80vh) and mobile (80vh or 100dvh)
+    const SECTION_H = stackSections[0]
+      ? stackSections[0].offsetHeight
+      : vh * 0.8;
     const N = stackCards.length; // 3 cards
 
     // Lazy-read offsetTop once per layout (resets on resize)
@@ -522,7 +541,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateHeritageStacking() {
     const y = window.scrollY;
     const vh = innerHeight;
-    const SECTION_H = vh * 0.8;
+    const heritageSection = document.querySelector(
+      ".heritage-stack .heritage-section",
+    );
+    const SECTION_H = heritageSection
+      ? heritageSection.offsetHeight
+      : vh * 0.8;
     const N = heritageCards.length;
 
     if (_heritageTop === null) {

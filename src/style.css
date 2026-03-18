@@ -11,7 +11,8 @@
 html {
   scroll-snap-type: y proximity;
   overflow-x: clip;
-  background: #f5f1eb;
+  background: #1a1e09; /* matches footer/heritage dark; prevents white gap at bottom on iOS */
+  -webkit-overflow-scrolling: touch; /* momentum scrolling on iOS */
 }
 body {
   margin: 0;
@@ -40,7 +41,7 @@ img {
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   z-index: 1;
   pointer-events: none;
 }
@@ -49,7 +50,7 @@ img {
   top: 0;
   left: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   z-index: 2;
   pointer-events: none;
   background-image: url("/Assets/NOISE.jpg");
@@ -914,6 +915,25 @@ img {
 /* ══════════════════════════════════════════════
    MOBILE RESPONSIVE
    ══════════════════════════════════════════════ */
+
+/* ── Text quality: balance headlines, prevent orphans in body ── */
+.slide-headline,
+.heritage-title,
+.col-headline,
+.collections-headline,
+.experience-sub {
+  text-wrap: balance;
+}
+.slide-body-en,
+.slide-body-mr,
+.heritage-body,
+.col-body,
+.col-care {
+  text-wrap: pretty;
+  orphans: 3;
+  widows: 3;
+}
+
 @media (max-width: 900px) {
   .nav-pills-center {
     display: none;
@@ -941,46 +961,46 @@ img {
 
   .collections-content {
     top: auto;
-    bottom: 15%;
+    bottom: 12%;
     transform: translateX(-50%);
   }
 
+  /* ── Why-stack: restore sticky stacking on mobile ──
+     Remove the desktop-disabling overrides; cards just
+     reflow into a column layout inside the fixed-height card. */
   .slide-section {
-    position: relative;
-    top: 0 !important;
-    height: auto !important;
-    padding-top: 80px;
-    align-items: flex-start;
-  }
-  .slide-section .slide-card {
-    transform: none !important;
-    opacity: 1 !important;
-    filter: none !important;
+    /* Keep position: sticky from desktop — stacking works on mobile too */
+    padding-top: calc((100dvh - 570px) / 2);
+    scroll-snap-align: start; /* each why-slide snaps on mobile */
   }
   .slide-card {
     width: calc(100vw - 32px);
-    height: auto;
+    height: 570px; /* tall enough for column img + text */
     flex-direction: column;
   }
   .slide-img-wrap {
     width: 100%;
     max-width: none;
-    height: 260px;
+    height: 230px;
     flex-shrink: 0;
   }
   .slide-text {
-    padding: 32px 24px 40px;
+    flex: 1;
+    padding: 22px 28px 20px;
   }
   .slide-headline {
     font-size: 28px;
     width: auto;
+    margin-bottom: 24px;
   }
   .slide-body-en {
     width: auto;
-    font-size: 13px;
+    font-size: 14px;
+    margin-bottom: 14px;
   }
   .slide-body-mr {
     width: auto;
+    margin-bottom: 24px;
   }
 
   .collections-headline {
@@ -1002,10 +1022,29 @@ img {
   .col-headline {
     font-size: 28px;
   }
-
-  .heritage-card {
-    width: calc(100vw - 40px);
+  .col-body {
+    font-size: 14px;
+    width: auto;
   }
+
+  /* ── Heritage stack: reduce the 100px padding that crushes mobile text ── */
+  .heritage-card {
+    width: calc(100vw - 48px);
+    padding: 48px 36px;
+  }
+  .heritage-stack .heritage-section {
+    /* Re-centre for shorter mobile card (≈ 280px) */
+    padding-top: clamp(60px, calc((100dvh - 280px) / 2), 260px);
+  }
+  .heritage-title {
+    font-size: 30px;
+  }
+  .heritage-body {
+    font-size: 14px;
+    line-height: 1.65;
+    width: auto; /* no fixed 298px — fill the card */
+  }
+
   .experience-brand {
     letter-spacing: 0.2em;
     font-size: 32px;
