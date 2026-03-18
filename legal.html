@@ -482,15 +482,19 @@
           padding: 120px 20px 60px;
         }
         .card-section {
-          padding-top: clamp(80px, calc((100dvh - 480px) / 2), 200px);
-          height: 160dvh; /* matches desktop — preserves reading buffer on mobile */
+          position: relative !important;
+          top: 0 !important;
+          height: auto !important;
+          padding: 20px 0 !important;
         }
         .policy-card {
           width: calc(100vw - 32px);
           padding: 32px 24px;
-          /* Reduce blur radius on mobile for smooth GPU compositing */
-          backdrop-filter: blur(20px) saturate(160%);
-          -webkit-backdrop-filter: blur(20px) saturate(160%);
+          backdrop-filter: blur(10px) saturate(140%);
+          -webkit-backdrop-filter: blur(10px) saturate(140%);
+          transform: none !important;
+          filter: none !important;
+          opacity: 1 !important;
         }
         /* Make the shipping table readable at narrow widths */
         .policy-table {
@@ -854,6 +858,17 @@
           t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
         function update() {
+          if (innerWidth <= 680) {
+            cards.forEach((card) => {
+              if (card) {
+                card.style.transform = "";
+                card.style.opacity = "1";
+                card.style.filter = "none";
+              }
+            });
+            return;
+          }
+
           const y = window.scrollY;
           const vh = innerHeight;
           const SH = sections[0] ? sections[0].offsetHeight : vh;

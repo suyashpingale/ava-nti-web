@@ -182,12 +182,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return clone(S[2]);
     }
 
-    // Collection items — solid cream until heritage stack starts
-    if (y < hTop) return clone(S[4]);
+    // Collection items — solid cream until heritage stack is about to enter
+    const darkStart = hTop - vh * 0.8;
+    const darkEnd = hTop - vh * 0.2;
 
-    // Heritage / Craft / Experience / Footer — cream darkens over 0.6vh
-    if (y < hEnd) {
-      return mix(S[4], S[1], (y - hTop) / (vh * 0.6));
+    if (y < darkStart) return clone(S[4]);
+
+    // Heritage / Craft / Experience / Footer — cream darkens as heritage enters
+    if (y < darkEnd) {
+      return mix(S[4], S[1], (y - darkStart) / (darkEnd - darkStart));
     }
     return clone(S[1]);
   }
@@ -197,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const hTop = getHeritageTop();
     if (y < vh * 0.4) return false; // hero cream — light nav
     if (y < vh * 4.9) return true; // dark: why slides + collections intro
-    if (y < hTop) return false; // cream: collection items
+    if (y < hTop - vh * 0.5) return false; // cream: collection items
     return true; // dark: heritage/craft/experience/footer
   }
 
@@ -556,9 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const heritageSection = document.querySelector(
       ".heritage-stack .heritage-section",
     );
-    const SECTION_H = heritageSection
-      ? heritageSection.offsetHeight
-      : vh * 0.8;
+    const SECTION_H = heritageSection ? heritageSection.offsetHeight : vh * 0.8;
     const N = heritageCards.length;
 
     if (_heritageTop === null) {
