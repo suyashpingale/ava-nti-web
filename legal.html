@@ -181,7 +181,9 @@
       .card-section {
         position: sticky;
         top: 0;
-        height: 100vh;
+        /* 160vh gives ~60vh of buffer before next card appears —
+           enough to read any card fully before it retreats */
+        height: 160vh;
         overflow: visible;
         display: flex;
         align-items: flex-start;
@@ -213,6 +215,7 @@
         transform-origin: top center;
         filter: blur(var(--b, 0px));
         transition: none;
+        will-change: transform, filter, opacity;
       }
 
       /* ── Card typography ─────────────────────────── */
@@ -479,13 +482,29 @@
           padding: 120px 20px 60px;
         }
         .card-section {
-          /* On mobile, centre in the visible dvh with navbar clearance */
           padding-top: clamp(80px, calc((100dvh - 480px) / 2), 200px);
-          height: 100dvh;
+          height: 160dvh; /* matches desktop — preserves reading buffer on mobile */
         }
         .policy-card {
           width: calc(100vw - 32px);
           padding: 32px 24px;
+          /* Reduce blur radius on mobile for smooth GPU compositing */
+          backdrop-filter: blur(20px) saturate(160%);
+          -webkit-backdrop-filter: blur(20px) saturate(160%);
+        }
+        /* Make the shipping table readable at narrow widths */
+        .policy-table {
+          display: block;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          white-space: nowrap;
+        }
+        .policy-table thead,
+        .policy-table tbody,
+        .policy-table th,
+        .policy-table td,
+        .policy-table tr {
+          display: revert; /* keep table layout but inside scroll wrapper */
         }
         .site-footer {
           padding: 80px 24px 40px;
@@ -878,12 +897,21 @@
           });
         }
 
-        window.addEventListener("scroll", update, { passive: true });
+        // RAF-batched scroll: merges rapid scroll events into one paint call
+        let _rafId = null;
+        function scheduleUpdate() {
+          if (_rafId) return;
+          _rafId = requestAnimationFrame(() => {
+            _rafId = null;
+            update();
+          });
+        }
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
         window.addEventListener(
           "resize",
           () => {
             _top = null;
-            update();
+            scheduleUpdate();
           },
           { passive: true },
         );

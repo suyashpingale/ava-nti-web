@@ -357,6 +357,7 @@ img {
 /* Base state for all cards in the stack.
    All transforms (scale, translateY) are set by JS per-frame. */
 .slide-card {
+  will-change: transform, filter, opacity; /* promote to GPU compositor layer */
   width: min(1091px, calc(100vw - 80px));
   height: 583px;
   /* Dark BG: #2B310B at 10% — clean frost, no interior light */
@@ -676,6 +677,7 @@ img {
   transform-origin: top center;
   filter: blur(var(--b, 0px));
   transition: none;
+  will-change: transform, filter, opacity;
 }
 
 /* ══════════════════════════════════════════════
@@ -1043,6 +1045,14 @@ img {
     font-size: 14px;
     line-height: 1.65;
     width: auto; /* no fixed 298px — fill the card */
+  }
+
+  /* ── Performance: reduce heavy blur compositing on mobile ── */
+  .slide-card,
+  .heritage-card,
+  .glass-card {
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
   }
 
   .experience-brand {

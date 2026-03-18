@@ -187,7 +187,7 @@
       .card-section {
         position: sticky;
         top: 0;
-        height: 100vh;
+        height: 160vh;
         overflow: visible;
         display: flex;
         align-items: flex-start;
@@ -223,6 +223,7 @@
         transform-origin: top center;
         filter: blur(var(--b, 0px));
         transition: none;
+        will-change: transform, filter, opacity;
       }
 
       /* ── Universal rules card — slightly different accent ── */
@@ -519,6 +520,8 @@
         .care-card {
           width: calc(100vw - 32px);
           padding: 32px 24px;
+          backdrop-filter: blur(20px) saturate(160%);
+          -webkit-backdrop-filter: blur(20px) saturate(160%);
         }
         .care-rule-item {
           grid-template-columns: 1fr;
@@ -530,7 +533,7 @@
         }
         .card-section {
           padding-top: clamp(80px, calc((100dvh - 480px) / 2), 200px);
-          height: 100dvh;
+          height: 160dvh;
         }
         .site-footer {
           padding: 80px 24px 40px;
@@ -1000,12 +1003,20 @@
           });
         }
 
-        window.addEventListener("scroll", update, { passive: true });
+        let _rafId = null;
+        function scheduleUpdate() {
+          if (_rafId) return;
+          _rafId = requestAnimationFrame(() => {
+            _rafId = null;
+            update();
+          });
+        }
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
         window.addEventListener(
           "resize",
           () => {
             _top = null;
-            update();
+            scheduleUpdate();
           },
           { passive: true },
         );

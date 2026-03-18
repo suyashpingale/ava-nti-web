@@ -273,7 +273,19 @@ document.addEventListener("DOMContentLoaded", () => {
     // col1 rises naturally through the 50vh buffer — no extra transform needed.
   }
 
-  window.addEventListener("scroll", () => onScroll(), { passive: true });
+  // RAF-batched scroll handler — merges rapid events into one paint call
+  let _scrollRafId = null;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (_scrollRafId) return;
+      _scrollRafId = requestAnimationFrame(() => {
+        _scrollRafId = null;
+        onScroll();
+      });
+    },
+    { passive: true },
+  );
 
   /* ── Intro bloom — gradient rises from below ── */
 
