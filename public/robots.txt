@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /legal.html
 
-Sitemap: https://avantisarees.in/sitemap.xml
+Sitemap: https://www.avantisarees.in/sitemap.xml

@@ -387,6 +387,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Mobile nav menu — hamburger toggle
+  const navMenuToggle = document.getElementById("navMenuToggle");
+  const navMobileMenu = document.getElementById("navMobileMenu");
+  if (navMenuToggle && navMobileMenu) {
+    const closeMobileMenu = () => {
+      navMenuToggle.setAttribute("aria-expanded", "false");
+      navMobileMenu.classList.remove("open");
+    };
+    navMenuToggle.addEventListener("click", () => {
+      const open = navMobileMenu.classList.toggle("open");
+      navMenuToggle.setAttribute("aria-expanded", String(open));
+    });
+    navMobileMenu.querySelectorAll(".nav-mobile-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        closeMobileMenu();
+        if (link.getAttribute("href").startsWith("#")) {
+          const target = document.getElementById(
+            link.getAttribute("href").slice(1),
+          );
+          if (target) {
+            e.preventDefault();
+            snapScrollTo(target);
+          }
+        }
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (
+        navMobileMenu.classList.contains("open") &&
+        !navMobileMenu.contains(e.target) &&
+        !navMenuToggle.contains(e.target)
+      ) {
+        closeMobileMenu();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileMenu();
+    });
+  }
+
   // Go Top Button — smooth cinematic scroll
   const goTopBtn = document.querySelector(".go-top-btn");
   if (goTopBtn) {
@@ -606,5 +646,79 @@ document.addEventListener("DOMContentLoaded", () => {
     originalOnScroll();
     updateStacking();
     updateHeritageStacking();
+    updateWhatsAppFloat();
   };
+
+  /* ══════════════════════════════════════════════
+     FLOATING WHATSAPP — show after hero scroll
+     ══════════════════════════════════════════════ */
+  const waFloat = document.querySelector(".whatsapp-float");
+  const contactSection = document.getElementById("contact");
+  function updateWhatsAppFloat() {
+    if (!waFloat) return;
+    const pastHero = window.scrollY > innerHeight * 0.55;
+    const inContact =
+      contactSection &&
+      window.scrollY > contactSection.offsetTop - innerHeight * 0.28;
+    waFloat.classList.toggle("visible", pastHero && !inContact);
+  }
+
+  const aiAskPrompt = [
+    "I am considering AVĀNTI Sarees in Nashik for a Paithani or handwoven saree.",
+    "Start by asking me 3 quick questions about my occasion, budget, preferred colours or weaves, and timeline.",
+    "Then review https://www.avantisarees.in/ and tell me whether AVĀNTI seems like a good fit, what authenticity signals I should check, which questions I should ask the showroom, and how I should plan my visit.",
+  ].join(" ");
+  const aiAskStatus = document.querySelector(".ai-ask-status");
+  const aiPromptLinks = {
+    chatgpt: {
+      base: "https://chatgpt.com/",
+      params: { prompt: aiAskPrompt, model: "auto" },
+    },
+    claude: {
+      base: "https://claude.ai/new",
+      params: { q: aiAskPrompt },
+    },
+    gemini: {
+      base: "https://aistudio.google.com/prompts/new_chat",
+      params: { prompt: aiAskPrompt },
+    },
+    perplexity: {
+      base: "https://www.perplexity.ai/search/",
+      params: { q: aiAskPrompt },
+    },
+  };
+
+  function buildAiPromptUrl({ base, params }) {
+    const query = Object.entries(params)
+      .map(
+        ([key, value]) =>
+          `${encodeURIComponent(key)}=${encodeURIComponent(value)}`,
+      )
+      .join("&");
+
+    return `${base}${base.includes("?") ? "&" : "?"}${query}`;
+  }
+
+  document.querySelectorAll(".ai-ask-pill").forEach((pill) => {
+    const promptLink = aiPromptLinks[pill.dataset.aiProvider];
+
+    if (promptLink) {
+      pill.href = buildAiPromptUrl(promptLink);
+    }
+
+    pill.addEventListener("click", () => {
+      if (!navigator.clipboard?.writeText) return;
+
+      navigator.clipboard
+        .writeText(aiAskPrompt)
+        .then(() => {
+          pill.classList.add("copied");
+          if (aiAskStatus) aiAskStatus.textContent = "Prompt copied as backup.";
+          window.setTimeout(() => pill.classList.remove("copied"), 1200);
+        })
+        .catch(() => {});
+    });
+  });
+
+  updateWhatsAppFloat();
 });

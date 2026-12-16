@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1e09" />
     <title>Legal — AVĀNTI Nashik</title>
     <meta name="robots" content="noindex, follow" />
-    <link rel="canonical" href="https://avantisarees.in/legal.html" />
+    <link rel="canonical" href="https://www.avantisarees.in/legal.html" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +14,7 @@
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/Assets/FAVICON.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
     <style>
       *,
       *::before,
@@ -23,7 +25,7 @@
       body {
         margin: 0;
         padding: 0;
-        font-family: "Crimson Pro", serif;
+        font-family: "Crimson Pro", "Crimson Text", Georgia, "Times New Roman", serif;
         background: #1a1e09;
         color: #f5efe9;
         -webkit-font-smoothing: antialiased;
@@ -57,8 +59,9 @@
         position: fixed;
         inset: 0;
         z-index: 0;
-        background-image: url("/Assets/NOISE.jpg");
-        background-size: cover;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 300px 300px;
+        background-repeat: repeat;
         opacity: 1;
         mix-blend-mode: overlay;
         pointer-events: none;
@@ -103,6 +106,8 @@
         background: rgba(245, 239, 233, 0.15);
         transform: translateY(-50%) scale(1.08);
       }
+      .skip-link { position: absolute; top: -60px; left: 12px; z-index: 2000; padding: 12px 20px; background: #f5efe9; color: #2b310b; font-family: "Crimson Pro", serif; font-weight: 500; font-size: 14px; border-radius: 8px; transition: top 0.2s ease; }
+      .skip-link:focus { top: 12px; }
       .nav-back {
         position: absolute;
         right: 0;
@@ -120,7 +125,7 @@
         border-left: 1px solid rgba(255, 255, 255, 0.4);
         border-bottom: 1px solid rgba(245, 239, 233, 0.12);
         border-right: 1px solid rgba(245, 239, 233, 0.12);
-        font-family: "Crimson Pro", serif;
+        font-family: "Crimson Pro", "Crimson Text", Georgia, "Times New Roman", serif;
         font-weight: 500;
         font-size: 12px;
         color: #f5efe9;
@@ -240,7 +245,7 @@
         font-style: italic;
       }
       .policy-mr {
-        font-family: "Eczar", serif;
+        font-family: "Eczar", Georgia, "Times New Roman", serif;
         font-size: 11px;
         font-weight: 400;
         line-height: 1.7;
@@ -523,14 +528,60 @@
           width: calc(100vw - 48px);
         }
       }
+
+      @media print {
+        #bg,
+        #noise,
+        .navbar,
+        .go-top-btn,
+        .skip-link,
+        footer {
+          display: none !important;
+        }
+        body {
+          background: #fff !important;
+          color: #1a1a1a !important;
+        }
+        .page-header,
+        .policy-card,
+        .policy-heading,
+        .policy-body,
+        .policy-body p,
+        .policy-table {
+          color: #1a1a1a !important;
+          background: transparent !important;
+        }
+        .card-stack {
+          display: block !important;
+        }
+        .card-section {
+          break-inside: avoid;
+          page-break-inside: avoid;
+        }
+        a {
+          color: #1a1a1a !important;
+          text-decoration: underline;
+        }
+      }
+    
+.footer-credit {
+  font-family: "Crimson Pro", "Crimson Text", Georgia, serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f5efe9;
+  opacity: 0.8;
+  text-align: center;
+  margin-bottom: 8px;
+}
     </style>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <div id="bg"></div>
     <div id="noise"></div>
 
     <nav class="navbar">
-      <a href="index.html" class="nav-logo" aria-label="AVĀNTI Home">
+      <a href="/" class="nav-logo" aria-label="AVĀNTI Home">
         <svg width="15" height="14" viewBox="0 0 15 14" fill="none">
           <path
             d="M7.48208 0C9.27634 0 10.7117 1.39828 10.7117 3.12455C10.7117 3.45254 10.6579 3.76326 10.5682 4.03946C10.945 3.90136 11.3397 3.81504 11.7704 3.81504C13.5646 3.81504 15 5.21332 15 6.93959C15 8.66585 13.5467 10.0641 11.7704 10.0641C11.3218 10.0641 10.9091 9.97781 10.5323 9.82245C10.6579 10.1504 10.7297 10.513 10.7297 10.8755C10.7297 12.6017 9.27633 14 7.50001 14C5.7237 14 4.27034 12.6017 4.27034 10.8755C4.27034 10.513 4.34211 10.1504 4.46771 9.82245C4.09092 9.97781 3.66029 10.0641 3.22967 10.0641C1.43541 10.0641 0 8.66585 0 6.93959C0 5.21332 1.45335 3.81504 3.22967 3.81504C3.66029 3.81504 4.05503 3.90136 4.43182 4.03946C4.34211 3.746 4.2883 3.43527 4.2883 3.12455C4.2883 1.39828 5.74163 0 7.51795 0H7.48208Z"
@@ -538,10 +589,10 @@
           />
         </svg>
       </a>
-      <a href="index.html" class="nav-back">Back to Home</a>
+      <a href="/" class="nav-back">Back to Home</a>
     </nav>
 
-    <header class="page-header">
+    <header class="page-header" id="main-content">
       <p class="page-eyebrow">AVĀNTI Nashik</p>
       <h1 class="page-title">Legal &amp;<br /><em>Policies.</em></h1>
       <p class="page-tagline">
@@ -723,7 +774,7 @@
     <!-- /.card-stack -->
 
     <footer class="site-footer">
-      <h3 class="footer-reach-title">Reach out at</h3>
+      <h3 class="footer-reach-title">Plan your visit</h3>
       <div class="footer-contact-pills">
         <a href="tel:+917972577166" class="footer-pill" aria-label="Phone">
           <svg
@@ -740,7 +791,7 @@
           </svg>
         </a>
         <a
-          href="https://wa.me/917972577166"
+          href="https://wa.me/917972577166?text=Namaste%20AV%C4%80NTI%2C%20I%20would%20like%20to%20plan%20a%20private%20showroom%20appointment%20at%20AV%C4%80NTI%20Nashik.%0A%0APreferred%20date%20and%20time%3A%0AOccasion%3A%0ASaree%20interest%3A%0AName%3A"
           target="_blank"
           rel="noopener"
           class="footer-pill"
@@ -795,7 +846,7 @@
         <h4 class="footer-card-title">Store Address</h4>
         <p class="footer-card-body">
           Shop No. 1, Aura Sky Tower Behind Kulkarni<br />Garden Sharanpur Road
-          Nashik - 422005
+          Nashik - 422005<br /><a href="tel:+917972577166">+91 79725 77166</a><br />Open Monday, Wednesday-Sunday, 11 AM-9 PM<br />Closed Tuesdays
         </p>
       </div>
 
@@ -803,15 +854,15 @@
         <div class="footer-glass footer-grid-card">
           <h4 class="footer-card-title">Visit</h4>
           <div class="footer-card-body">
-            <a href="index.html#contact">Events &amp; Gifting</a>
+            <a href="https://wa.me/917972577166?text=Namaste%20AV%C4%80NTI%2C%20I%20would%20like%20to%20plan%20a%20private%20showroom%20appointment%20at%20AV%C4%80NTI%20Nashik.%0A%0APreferred%20date%20and%20time%3A%0AOccasion%3A%0ASaree%20interest%3A%0AName%3A" target="_blank" rel="noopener">Events &amp; Gifting</a>
             <a href="care.html">Saree Care</a>
             <a
-              href="https://calendar.google.com/calendar/u/0/r/eventedit?text=Appointment+at+AVĀNTI+Nashik&details=We+are+open+Monday-Sunday+(closed+Tuesdays)+from+11+AM+to+8+PM.&location=Shop+No.+1%2C+Aura+Sky+Tower%2C+Sharanpur+Road%2C+Nashik+422005&add=info@avantisarees.in"
+              href="https://wa.me/917972577166?text=Namaste%20AV%C4%80NTI%2C%20I%20would%20like%20to%20plan%20a%20private%20showroom%20appointment%20at%20AV%C4%80NTI%20Nashik.%0A%0APreferred%20date%20and%20time%3A%0AOccasion%3A%0ASaree%20interest%3A%0AName%3A"
               target="_blank"
               rel="noopener"
-              >Book Appointment</a
+              >Plan Appointment</a
             >
-            <a href="index.html#contact">Private Seeing</a>
+            <a href="https://wa.me/917972577166?text=Namaste%20AV%C4%80NTI%2C%20I%20would%20like%20to%20plan%20a%20private%20showroom%20appointment%20at%20AV%C4%80NTI%20Nashik.%0A%0APreferred%20date%20and%20time%3A%0AOccasion%3A%0ASaree%20interest%3A%0AName%3A" target="_blank" rel="noopener">Private Appointment</a>
           </div>
         </div>
         <div class="footer-glass footer-grid-card">
@@ -824,6 +875,7 @@
         </div>
       </div>
 
+      <p class="footer-credit">Powered by Lakshmi Hallmarking Centre</p>
       <p class="footer-copyright">© 2025 AVĀNTI Nashik. Authored by SAPIEN.</p>
       <a href="#" class="go-top-btn" aria-label="Back to top" id="goTop">
         <svg

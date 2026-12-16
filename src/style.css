@@ -16,7 +16,7 @@ html {
 }
 body {
   margin: 0;
-  font-family: "Crimson Pro", serif;
+  font-family: "Crimson Pro", "Crimson Text", Georgia, "Times New Roman", serif;
   color: #f5efe9;
   background: transparent;
 }
@@ -25,12 +25,41 @@ h2,
 p {
   margin: 0;
 }
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 12px;
+  z-index: 2000;
+  padding: 12px 20px;
+  background: #f5efe9;
+  color: #2b310b;
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: 14px;
+  border-radius: 8px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 img {
   display: block;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ── CANVAS LAYERS ─────────────────────────────
@@ -53,9 +82,9 @@ img {
   height: 100dvh;
   z-index: 2;
   pointer-events: none;
-  background-image: url("/Assets/NOISE.jpg");
-  background-size: cover;
-  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+  background-repeat: repeat;
   opacity: 1;
   mix-blend-mode: overlay;
 }
@@ -209,6 +238,122 @@ img {
 }
 
 /* ══════════════════════════════════════════════
+   MOBILE NAV MENU — hamburger + dropdown
+   Hidden on desktop; replaces nav-pills-center
+   below 900px where it's display:none.
+   ══════════════════════════════════════════════ */
+.nav-menu-toggle {
+  display: none;
+  position: absolute;
+  right: 108px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 37px;
+  height: 37px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(245, 239, 233, 0.5);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+  border-right: 1px solid rgba(245, 239, 233, 0.12);
+  cursor: pointer;
+  padding: 0;
+  gap: 4px;
+  flex-direction: column;
+  transition: background 0.3s ease;
+}
+.navbar-dark .nav-menu-toggle {
+  background: rgba(43, 49, 11, 0.1);
+}
+.nav-menu-toggle span {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  background: var(--logo-color);
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.2s ease;
+}
+.nav-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+.nav-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.nav-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+.nav-mobile-menu {
+  display: none;
+  position: fixed;
+  top: 78px;
+  left: 29px;
+  right: 29px;
+  z-index: 999;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(245, 239, 233, 0.92);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+  border-right: 1px solid rgba(245, 239, 233, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.nav-mobile-menu.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.nav-mobile-link {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #323f32;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.nav-mobile-link:hover,
+.nav-mobile-link:active {
+  background: rgba(43, 49, 11, 0.08);
+}
+.nav-mobile-credit {
+  margin: 4px 14px 0;
+  padding: 12px 0 8px;
+  border-top: 1px solid rgba(50, 63, 50, 0.15);
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: 13px;
+  color: #323f32;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .nav-menu-toggle {
+    display: flex;
+  }
+  .nav-mobile-menu {
+    display: flex;
+  }
+}
+
+/* ══════════════════════════════════════════════
    HERO (Frame 2)
    ══════════════════════════════════════════════ */
 .hero-content {
@@ -238,8 +383,19 @@ img {
   font-style: italic;
 }
 
+.hero-consult {
+  font-family: "Crimson Pro", "Crimson Text", Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: #f5efe9;
+  opacity: 0.45;
+  text-align: center;
+  margin-top: 14px;
+}
 .hero-sub {
-  font-family: "Crimson Pro", serif;
+  font-family: "Crimson Pro", "Crimson Text", Georgia, "Times New Roman", serif;
   font-weight: 500;
   font-size: clamp(15px, 1.35vw, 19.42px);
   line-height: 1.5;
@@ -387,6 +543,12 @@ img {
   height: 100%;
   border-radius: 8px;
   overflow: hidden;
+}
+.slide-img-wrap picture,
+.col-img-wrap picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .slide-img {
   width: 100%;
@@ -761,6 +923,20 @@ img {
   max-width: 80vw;
 }
 
+/* Experience section map */
+.experience-map {
+  width: min(480px, calc(100vw - 80px));
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-top: 32px;
+  opacity: 0.75;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(245, 239, 233, 0.08);
+  border-right: 1px solid rgba(245, 239, 233, 0.08);
+}
+
 /* ══════════════════════════════════════════════
    FOOTER (Frame 17)
    ══════════════════════════════════════════════ */
@@ -772,6 +948,86 @@ img {
   align-items: center;
   padding: 200px 40px 60px;
   gap: 0;
+}
+.ai-ask-section {
+  position: relative;
+  isolation: isolate;
+  width: min(920px, 100%);
+  margin: 0 auto 76px;
+  padding: 0;
+  text-align: center;
+}
+.ai-ask-title {
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.05;
+  color: #f5efe9;
+  margin: 0;
+  text-wrap: balance;
+}
+.ai-ask-copy {
+  max-width: 520px;
+  margin: 14px auto 28px;
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.45;
+  color: #f5efe9;
+  opacity: 0.62;
+  text-wrap: balance;
+}
+.ai-ask-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.ai-ask-pill {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(43, 49, 11, 0.12);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(245, 239, 233, 0.1);
+  border-right: 1px solid rgba(245, 239, 233, 0.1);
+  color: #f5efe9;
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.1);
+  transition:
+    background 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ai-ask-pill svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.ai-ask-pill:hover {
+  background: rgba(245, 239, 233, 0.18);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.14);
+}
+.ai-ask-pill:focus-visible {
+  outline: 2px solid rgba(245, 239, 233, 0.85);
+  outline-offset: 4px;
+}
+.ai-ask-pill.copied {
+  background: rgba(245, 239, 233, 0.24);
 }
 .footer-reach-title {
   font-family: "Crimson Pro", serif;
@@ -875,6 +1131,23 @@ img {
   flex: 1;
   min-width: 0;
   padding: 60px 20px;
+}
+.footer-credit {
+  font-family: "Crimson Pro", "Crimson Text", Georgia, serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #f5efe9;
+  opacity: 0.8;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.about-credit {
+  font-family: "Crimson Pro", serif;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 500;
+  color: inherit;
+  margin: 12px 0;
 }
 .footer-copyright {
   font-family: "Crimson Pro", serif;
@@ -1062,6 +1335,24 @@ img {
   .footer-section {
     padding: 120px 24px 40px;
   }
+  .ai-ask-section {
+    margin-bottom: 56px;
+  }
+  .ai-ask-title {
+    font-size: clamp(27px, 8vw, 36px);
+  }
+  .ai-ask-copy {
+    max-width: 320px;
+    margin: 12px auto 22px;
+  }
+  .ai-ask-pills {
+    gap: 8px;
+  }
+  .ai-ask-pill {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
   .footer-grid {
     flex-direction: column;
     width: calc(100vw - 48px);
@@ -1069,4 +1360,139 @@ img {
   .footer-address-card {
     width: calc(100vw - 48px);
   }
+}
+
+/* ══════════════════════════════════════════════
+   FLOATING WHATSAPP BUTTON
+   ══════════════════════════════════════════════ */
+.whatsapp-float {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: 28px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 20px 8px 12px;
+  border-radius: 57px;
+  background: rgba(43, 49, 11, 0.26);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  border-left: 1px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(245, 239, 233, 0.12);
+  border-right: 1px solid rgba(245, 239, 233, 0.12);
+  color: #f5efe9;
+  text-decoration: none;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+  transition:
+    background 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.98);
+}
+.whatsapp-float.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.whatsapp-float:active {
+  transform: translateY(0) scale(0.98);
+}
+.whatsapp-float:focus-visible {
+  outline: 2px solid rgba(245, 239, 233, 0.85);
+  outline-offset: 4px;
+}
+.whatsapp-float-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  background: rgba(245, 239, 233, 0.14);
+}
+.whatsapp-float-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.whatsapp-float-kicker {
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.58;
+  white-space: nowrap;
+}
+.whatsapp-float-label {
+  font-family: "Crimson Pro", serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .whatsapp-float:hover {
+    background: rgba(245, 239, 233, 0.22);
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .whatsapp-float {
+    left: 16px;
+    right: 16px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    justify-content: flex-start;
+    width: auto;
+    min-height: 62px;
+    padding: 10px 18px 10px 12px;
+    border-radius: 999px;
+  }
+  .whatsapp-float-icon {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+  .whatsapp-float-kicker {
+    font-size: 12px;
+  }
+  .whatsapp-float-label {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-float.visible {
+    transition:
+      background 120ms ease,
+      opacity 120ms ease;
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   SECONDARY CTA PILL (Book Appointment)
+   ══════════════════════════════════════════════ */
+.btn-cta-pill--secondary {
+  background: transparent;
+  border: 1px solid rgba(245, 239, 233, 0.35);
+}
+.btn-cta-pill--secondary:hover {
+  background: rgba(245, 239, 233, 0.1);
+}
+
+/* Experience section: stack CTAs with gap */
+.experience-section .btn-cta-pill {
+  margin-top: 0;
+}
+.experience-section .btn-cta-pill + .btn-cta-pill {
+  margin-top: 12px;
 }

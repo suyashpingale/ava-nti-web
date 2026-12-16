@@ -8,9 +8,11 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "optimize:images": "node scripts/optimize-images.mjs",
     "clean": "rm -rf dist"
   },
   "devDependencies": {
+    "sharp": "^0.35.2",
     "vite": "^6.2.0"
   }
 }

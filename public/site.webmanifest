@@ -1,0 +1,18 @@
+{
+  "name": "AVĀNTI Heritage Paithani Gallery",
+  "short_name": "AVĀNTI",
+  "description": "Heritage saree gallery in Nashik for authentic Paithani, Banarasi, Kanjivaram, Mysore Silk and handwoven sarees.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1a1e09",
+  "theme_color": "#1a1e09",
+  "icons": [
+    {
+      "src": "/Assets/FAVICON.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
